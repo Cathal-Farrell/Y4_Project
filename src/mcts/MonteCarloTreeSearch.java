@@ -30,7 +30,7 @@ public class MonteCarloTreeSearch {
 		
 		int iter = 0;
 		while (iter < 10) {
-			System.out.println("iteration: " + iter);
+			//System.out.println("iteration: " + iter);
 			TreeNode promisingNode = selectPromisingNode(rootNode);
 			if (!promisingNode.getState().getLevelNode().isEndNode()) {
 				expandNode(promisingNode);

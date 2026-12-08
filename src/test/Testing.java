@@ -22,9 +22,9 @@ public class Testing {
 
 		
 		for (int i = 0; i < testCount; i++) {
-			System.out.println();
 			complete = test1.play(0);
-			if (testCount == 1 || i%10 == 9) System.out.println(complete ? "Level Complete" : "Level Failed");
+			if (testCount == 1) System.out.println("Attempt Completed");
+			if (i%100 == 99) System.out.println("100 Attempts Completed");
 			if (complete) {
 				successCount++;
 			}
