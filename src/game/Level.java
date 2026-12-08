@@ -7,7 +7,7 @@ public class Level {
 	String name;
 	double difficulty;
 	
-	Level(String name, LevelNode startNode) {
+	public Level(String name, LevelNode startNode) {
 		this.name = name;
 		this.startNode = startNode;
 		this.currNode = this.startNode;
@@ -60,6 +60,18 @@ public class Level {
 	}
 	
 	public boolean notComplete() {
-		return !currNode.isEndNode;
+		return !currNode.isEndNode();
 	}
+	
+	public void setCurrNode(LevelNode currNode) {
+		this.currNode = currNode;
+	}
+	
+	public LevelNode getCurrNode() {
+		return currNode;
+	}	
+	
+	public LevelNode getStartNode() {
+		return startNode;
+	}	
 }

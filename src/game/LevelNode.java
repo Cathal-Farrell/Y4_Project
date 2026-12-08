@@ -1,5 +1,8 @@
 package game;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class LevelNode {
 	LevelNode northNode;
 	LevelNode eastNode;
@@ -9,13 +12,18 @@ public class LevelNode {
 	Enemy enemy;
 	Item item;
 	
-	LevelNode() {
+	public LevelNode() {
 		this.northNode = null;
 		this.eastNode = null;
 		this.southNode = null;
 		this.westNode = null;
 		isEndNode = false;
 	}
+	
+	@Override
+    public String toString() {
+        return "is end: " + isEndNode;
+    }
 
 	public void setNorthNode(LevelNode northNode) {
 		this.northNode = northNode;
@@ -48,5 +56,20 @@ public class LevelNode {
 	}
 	public LevelNode getWestNode() {
 		return westNode;
+	}
+	public boolean isEndNode() {
+		return isEndNode;
+	}
+	public List<LevelNode> getNodes() {
+		List<LevelNode> list = new ArrayList();
+		
+		if (northNode != null) list.add(northNode);
+		if (eastNode != null) list.add(eastNode);
+		if (southNode != null) list.add(southNode);
+		if (westNode != null) list.add(westNode);
+		
+		
+		
+		return list;
 	}
 }

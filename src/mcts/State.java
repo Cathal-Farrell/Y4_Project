@@ -6,10 +6,16 @@ import java.util.Random;
 
 import game.LevelNode;
 
+//Baeldung code used extensively for MCTS https://www.baeldung.com/java-monte-carlo-tree-search
 public class State {
 	LevelNode levelNode;
     int visitCount;
     double winScore;
+    
+    public State() {
+    	this.winScore = 0;
+    	this.visitCount = 0;
+    }
     
     public State(LevelNode levelNode) {
     	this.levelNode = levelNode;
@@ -38,10 +44,31 @@ public class State {
         /* get a list of all possible positions on the board and 
            play a random move */
     	Random r = new Random();
-    	int i = r.nextInt(4);
     	List<State> states = getAllPossibleStates();
+    	int i = r.nextInt(states.size());
+    	//System.out.println("Random state: " + i);
+    	this.levelNode = states.get(i).getLevelNode();
     	
     }
+
+
+	public int checkStatus() {
+    	if (levelNode.isEndNode()) {
+    		return 1;
+    	}
+    	else if (false) { // This will be the check if dead status
+    		return -1;
+    	}
+    	else return 0;
+    }
+	
+	public void incrementVisit() {
+		visitCount++;
+	}
+	
+	public void addScore(int value) {
+		winScore += value;
+	}
     
 	public LevelNode getLevelNode() {
 		return levelNode;
