@@ -2,6 +2,7 @@ package mcts;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import game.LevelNode;
 
@@ -36,6 +37,10 @@ public class State {
     public void randomPlay() {
         /* get a list of all possible positions on the board and 
            play a random move */
+    	Random r = new Random();
+    	int i = r.nextInt(4);
+    	List<State> states = getAllPossibleStates();
+    	
     }
     
 	public LevelNode getLevelNode() {
