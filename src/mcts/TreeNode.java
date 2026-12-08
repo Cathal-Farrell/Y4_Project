@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-//Baeldung code used extensively for MCTS https://www.baeldung.com/java-monte-carlo-tree-search
+//Baeldung code used extensively for MCTS implementation https://www.baeldung.com/java-monte-carlo-tree-search
 public class TreeNode {
 	State state;
     TreeNode parent;

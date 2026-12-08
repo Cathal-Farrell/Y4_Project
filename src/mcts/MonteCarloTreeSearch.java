@@ -5,7 +5,7 @@ import java.util.List;
 import game.LevelNode;
 
 
-// Baeldung code used extensively for MCTS https://www.baeldung.com/java-monte-carlo-tree-search
+// Baeldung code used extensively for MCTS implementation https://www.baeldung.com/java-monte-carlo-tree-search
 public class MonteCarloTreeSearch {
 	
 	static final int WIN_SCORE = 10;
